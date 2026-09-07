@@ -1,0 +1,1482 @@
+/* ==========================================================================
+   Fuzion Salon & Grooming - Handcrafted Mobile-First Design System
+   Optimized for smartphones, tablets & desktop.
+   Touch-friendly targets (min 44px), zero horizontal overflow, warm artisanal aesthetic.
+   ========================================================================== */
+
+:root {
+    --canvas-bg: #f7f5f0;
+    --canvas-subtle: #efece5;
+    --surface-white: #ffffff;
+    --surface-hover: #faf8f5;
+    
+    --border-soft: #e5e0d8;
+    --border-strong: #d2cbbf;
+
+    /* Handcrafted Earthy Palette */
+    --brand-terracotta: #c05234;
+    --brand-terracotta-hover: #a84429;
+    --brand-terracotta-light: #fbeee9;
+    
+    --brand-forest: #234735;
+    --brand-forest-light: #edf3ef;
+
+    --brand-ink: #191b1f;
+    --text-muted: #5e646e;
+    --text-dim: #8b929c;
+
+    --status-confirmed-bg: #eaf5ee;
+    --status-confirmed-text: #1d7343;
+    --status-pending-bg: #fdf6e9;
+    --status-pending-text: #a86b12;
+    --status-completed-bg: #edf2f7;
+    --status-completed-text: #3b4958;
+    --status-cancelled-bg: #fdeeee;
+    --status-cancelled-text: #b92c2c;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-pill: 999px;
+
+    --shadow-card: 0 2px 10px rgba(28, 30, 33, 0.05), 0 1px 2px rgba(28, 30, 33, 0.04);
+    --shadow-float: 0 10px 30px rgba(28, 30, 33, 0.08), 0 2px 8px rgba(28, 30, 33, 0.04);
+    --transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.shadow-xs {
+    box-shadow: 0 1px 3px rgba(28, 30, 33, 0.05) !important;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--canvas-bg);
+    color: var(--brand-ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 95px; /* Leave space for mobile navigation & floating dock */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--brand-ink);
+    letter-spacing: -0.025em;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   Top Header Bar & Town Notice Strip (Mobile Optimized)
+   ========================================================================== */
+.town-notice-strip {
+    background-color: var(--brand-forest);
+    color: #ffffff;
+    font-size: 0.76rem;
+    padding: 6px 0;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.town-notice-strip a {
+    color: #ffd8c7;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.fuzion-navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-soft);
+    padding: 0.75rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+
+.brand-badge-box {
+    width: 40px;
+    height: 40px;
+    background-color: var(--brand-terracotta-light);
+    color: var(--brand-terracotta);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    border: 1px solid #f2d5cb;
+    flex-shrink: 0;
+}
+
+.brand-title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--brand-ink);
+    line-height: 1.1;
+    margin: 0;
+}
+
+.brand-sub {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.nav-link-item {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-pill);
+    transition: var(--transition);
+}
+
+.nav-link-item:hover,
+.nav-link-item.active {
+    color: var(--brand-terracotta);
+    background-color: var(--brand-terracotta-light);
+}
+
+.btn-owner-switch {
+    background-color: var(--canvas-subtle);
+    border: 1px solid var(--border-soft);
+    color: var(--brand-ink);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.btn-owner-switch:hover,
+.btn-owner-switch.active {
+    background-color: var(--brand-forest);
+    color: #ffffff;
+    border-color: var(--brand-forest);
+}
+
+/* ==========================================================================
+   Hero Section - Warm, Local & Mobile Friendly
+   ========================================================================== */
+.hero-warm {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-soft);
+    padding: 2.5rem 0 2rem;
+}
+
+.hero-pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--brand-forest-light);
+    color: var(--brand-forest);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 0.9rem;
+}
+
+.hero-heading {
+    font-size: clamp(1.75rem, 5.5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--brand-ink);
+    margin-bottom: 1rem;
+}
+
+.hero-heading span.highlight {
+    color: var(--brand-terracotta);
+    position: relative;
+    display: inline-block;
+}
+
+.hero-heading span.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    width: 100%;
+    height: 7px;
+    background-color: var(--brand-terracotta-light);
+    z-index: -1;
+    border-radius: 3px;
+}
+
+.hero-subtext {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 1.6rem;
+    line-height: 1.55;
+}
+
+.btn-terracotta {
+    background-color: var(--brand-terracotta);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 10px 22px;
+    min-height: 44px; /* Mobile touch standard */
+    border-radius: var(--radius-pill);
+    border: none;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(192, 82, 52, 0.22);
+}
+
+.btn-terracotta:hover {
+    background-color: var(--brand-terracotta-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(192, 82, 52, 0.3);
+}
+
+.btn-outline-forest {
+    background-color: transparent;
+    border: 1.5px solid var(--brand-forest);
+    color: var(--brand-forest);
+    font-weight: 700;
+    padding: 9px 20px;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-outline-forest:hover {
+    background-color: var(--brand-forest);
+    color: #ffffff;
+}
+
+.hero-feature-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.2rem;
+}
+
+.chip-item {
+    background-color: var(--canvas-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    color: var(--brand-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.chip-item i {
+    color: var(--brand-terracotta);
+}
+
+/* ==========================================================================
+   Category Filter & Search (Touch-Friendly Scroll)
+   ========================================================================== */
+.category-scroll-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 10px;
+    margin-bottom: 1.4rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.category-scroll-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.cat-pill-btn {
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-soft);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    min-height: 40px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.cat-pill-btn:hover {
+    border-color: var(--brand-terracotta);
+    color: var(--brand-ink);
+}
+
+.cat-pill-btn.active {
+    background-color: var(--brand-forest);
+    color: #ffffff;
+    border-color: var(--brand-forest);
+}
+
+.search-box-clean {
+    position: relative;
+}
+
+.search-box-clean i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+}
+
+.search-box-clean input {
+    background-color: var(--surface-white);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-pill);
+    padding: 10px 16px 10px 42px;
+    font-size: 0.92rem;
+    width: 100%;
+    color: var(--brand-ink);
+    transition: var(--transition);
+}
+
+.search-box-clean input:focus {
+    outline: none;
+    border-color: var(--brand-terracotta);
+    box-shadow: 0 0 0 3px var(--brand-terracotta-light);
+}
+
+/* ==========================================================================
+   Service Cards - Responsive & Tactile
+   ========================================================================== */
+.service-card-clean {
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: var(--transition);
+    box-shadow: var(--shadow-card);
+    position: relative;
+}
+
+.service-card-clean:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-float);
+}
+
+.service-card-clean.selected {
+    border-color: var(--brand-terracotta);
+    background-color: #fffdfb;
+    box-shadow: 0 0 0 2px var(--brand-terracotta), var(--shadow-card);
+}
+
+.service-tag-badge {
+    display: inline-block;
+    background-color: var(--brand-forest-light);
+    color: var(--brand-forest);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.03em;
+    margin-bottom: 0.6rem;
+}
+
+.service-title-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+    margin-bottom: 0.35rem;
+    line-height: 1.25;
+}
+
+.service-desc-text {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-bottom: 1rem;
+}
+
+.service-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.85rem;
+    border-top: 1px solid #f2ede6;
+    gap: 8px;
+}
+
+.service-rate {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--brand-ink);
+    line-height: 1;
+}
+
+.service-duration-label {
+    font-size: 0.76rem;
+    color: var(--text-dim);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.btn-add-service {
+    background-color: var(--canvas-bg);
+    border: 1.5px solid var(--border-soft);
+    color: var(--brand-ink);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    min-height: 38px;
+    border-radius: var(--radius-pill);
+    transition: var(--transition);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.btn-add-service:hover {
+    background-color: var(--brand-terracotta-light);
+    border-color: var(--brand-terracotta);
+    color: var(--brand-terracotta);
+}
+
+.service-card-clean.selected .btn-add-service {
+    background-color: var(--brand-terracotta);
+    border-color: var(--brand-terracotta);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Booking Section & Step Cards
+   ========================================================================== */
+.booking-panel {
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem;
+    box-shadow: var(--shadow-card);
+}
+
+.step-num-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--brand-forest);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+}
+
+.form-label-warm {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+.form-input-warm,
+.form-select-warm {
+    background-color: var(--surface-white);
+    border: 1.5px solid var(--border-soft);
+    color: var(--brand-ink);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    min-height: 44px;
+    width: 100%;
+    transition: var(--transition);
+}
+
+.form-input-warm:focus,
+.form-select-warm:focus {
+    outline: none;
+    border-color: var(--brand-terracotta);
+    box-shadow: 0 0 0 3px var(--brand-terracotta-light);
+}
+
+/* Time Slot Selection Grid */
+.slot-category-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    margin: 1rem 0 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.slot-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+    gap: 8px;
+}
+
+.slot-token-btn {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    outline: none !important;
+    background-color: #ffffff;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 14px !important;
+    padding: 9px 4px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+    min-height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(28, 30, 33, 0.03);
+}
+
+.slot-token-btn:hover:not(.disabled):not(.selected) {
+    border-color: var(--brand-terracotta);
+    background-color: var(--brand-terracotta-light);
+    color: var(--brand-terracotta);
+    transform: translateY(-1px);
+}
+
+.slot-token-btn.selected {
+    background-color: var(--brand-terracotta);
+    color: #ffffff;
+    border-color: var(--brand-terracotta);
+    box-shadow: 0 4px 12px rgba(192, 82, 52, 0.3);
+}
+
+.slot-token-btn.disabled {
+    background-color: #f5f4f0;
+    border-color: #eae7df;
+    color: #b5b0a5;
+    text-decoration: line-through;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Date Shortcut Buttons */
+.date-quick-strip {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.btn-day-shortcut {
+    flex: 1;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    outline: none !important;
+    background-color: #ffffff !important;
+    border: 1.5px solid #e2ddd4 !important;
+    color: var(--text-muted) !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    padding: 8px 12px !important;
+    min-height: 40px !important;
+    border-radius: 999px !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    text-align: center !important;
+    box-shadow: 0 1px 3px rgba(28, 30, 33, 0.03) !important;
+}
+
+.btn-day-shortcut:hover {
+    border-color: var(--brand-ink) !important;
+    color: var(--brand-ink) !important;
+    background-color: #fdfaf7 !important;
+}
+
+.btn-day-shortcut.active {
+    background-color: var(--brand-ink) !important;
+    color: #ffffff !important;
+    border-color: var(--brand-ink) !important;
+    box-shadow: 0 3px 10px rgba(25, 27, 31, 0.2) !important;
+}
+
+/* Sticky Summary Card */
+.summary-sticky-card {
+    position: sticky;
+    top: 80px;
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+}
+
+.cart-item-clean {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border-soft);
+}
+
+.cart-item-clean:last-child {
+    border-bottom: none;
+}
+
+.total-fare-box {
+    background-color: var(--canvas-bg);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin: 1rem 0;
+    border: 1px solid var(--border-soft);
+}
+
+/* ==========================================================================
+   Mobile Bottom Navigation & Floating Dock
+   ========================================================================== */
+.mobile-bottom-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border-top: 1.5px solid var(--border-soft);
+    padding: 10px 16px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 1030;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+    display: none;
+}
+
+.mobile-app-tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-soft);
+    display: none;
+    z-index: 1025;
+    padding: 6px 12px;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+.tabbar-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 4px 0;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+}
+
+.tabbar-item i {
+    font-size: 1.25rem;
+    line-height: 1.1;
+    margin-bottom: 2px;
+}
+
+.tabbar-item.active {
+    color: var(--brand-terracotta);
+}
+
+/* ==========================================================================
+   Authentic Appointment Ticket Modal (Mobile Responsive)
+   ========================================================================== */
+.real-receipt-card {
+    background-color: #ffffff;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 16px;
+    padding: 1.8rem 1.4rem;
+    position: relative;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.receipt-top-stripe {
+    height: 6px;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--brand-terracotta),
+        var(--brand-terracotta) 10px,
+        #ffffff 10px,
+        #ffffff 20px,
+        var(--brand-forest) 20px,
+        var(--brand-forest) 30px
+    );
+    border-radius: 6px 6px 0 0;
+    margin: -1.8rem -1.4rem 1.4rem -1.4rem;
+}
+
+.receipt-ref-code {
+    display: inline-block;
+    background-color: var(--canvas-bg);
+    border: 1px solid var(--border-soft);
+    padding: 4px 10px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    color: var(--brand-ink);
+}
+
+.receipt-specs-table {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 1.2rem 0;
+}
+
+.spec-cell {
+    background-color: #faf9f6;
+    border: 1px solid #eeeae3;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.spec-cell-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+.spec-cell-value {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--brand-ink);
+    word-break: break-word;
+}
+
+.btn-wa-green {
+    background-color: #128c7e;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 10px 20px;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    border: none;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(18, 140, 126, 0.25);
+}
+
+.btn-wa-green:hover {
+    background-color: #0d7064;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Salon Owner Dashboard View & Mobile Cards
+   ========================================================================== */
+.owner-view-wrapper {
+    display: none;
+}
+
+.metric-tile {
+    background-color: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-card);
+}
+
+.metric-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.metric-icon-box.green { background-color: var(--brand-forest-light); color: var(--brand-forest); }
+.metric-icon-box.terracotta { background-color: var(--brand-terracotta-light); color: var(--brand-terracotta); }
+.metric-icon-box.amber { background-color: #fef7e7; color: #b45309; }
+.metric-icon-box.dark { background-color: #f1f3f6; color: #2d3748; }
+
+.owner-table-clean {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.owner-table-clean th {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--border-soft);
+}
+
+.owner-table-row-clean {
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    transition: var(--transition);
+}
+
+.owner-table-clean td {
+    padding: 12px;
+    vertical-align: middle;
+    font-size: 0.88rem;
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.owner-table-clean td:first-child {
+    border-left: 1px solid var(--border-soft);
+    border-top-left-radius: var(--radius-md);
+    border-bottom-left-radius: var(--radius-md);
+}
+
+.owner-table-clean td:last-child {
+    border-right: 1px solid var(--border-soft);
+    border-top-right-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+}
+
+.status-pill-badge {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status-pill-badge.confirmed { background-color: var(--status-confirmed-bg); color: var(--status-confirmed-text); }
+.status-pill-badge.pending { background-color: var(--status-pending-bg); color: var(--status-pending-text); }
+.status-pill-badge.completed { background-color: var(--status-completed-bg); color: var(--status-completed-text); }
+.status-pill-badge.cancelled { background-color: var(--status-cancelled-bg); color: var(--status-cancelled-text); }
+
+/* Mobile Appointment Card for Owner Desk (Mobile Screen View) */
+.owner-card-mobile {
+    background-color: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-card);
+}
+
+/* ==========================================================================
+   Professional Invoice Print Engine (Single-Page Guaranteed)
+   ========================================================================== */
+@page {
+    size: A4 portrait;
+    margin: 8mm 10mm;
+}
+
+@media print {
+    html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body.modal-open {
+        overflow: visible !important;
+        height: auto !important;
+    }
+
+    /* Hide the entire website structure so height is 0 and only 1 page prints */
+    body > *:not(#professionalInvoicePrintArea) {
+        display: none !important;
+    }
+
+    .modal, .modal-backdrop, .toast-container, .mobile-app-tabbar, .town-notice-strip, .fuzion-navbar, header, section, footer {
+        display: none !important;
+    }
+
+    #professionalInvoicePrintArea {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints - Fine-Tuned for Mobile
+   ========================================================================== */
+@media (max-width: 991px) {
+    .summary-sticky-card {
+        margin-top: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 80px;
+    }
+
+    .mobile-bottom-dock {
+        display: none; /* Controlled by JS when items added */
+    }
+
+    .mobile-app-tabbar {
+        display: flex;
+    }
+
+    .hero-warm {
+        padding: 1.8rem 0 1.4rem;
+    }
+
+    .hero-heading {
+        font-size: 1.85rem;
+    }
+
+    .hero-subtext {
+        font-size: 0.92rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .booking-panel {
+        padding: 1.25rem 1rem;
+        border-radius: var(--radius-md);
+    }
+
+    .slot-grid-layout {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .slot-token-btn {
+        font-size: 0.8rem;
+        padding: 7px 2px;
+    }
+
+    /* Modal dialog sits neatly on mobile screen with margin */
+    .modal-dialog {
+        margin: 0.75rem;
+    }
+
+    .real-receipt-card {
+        padding: 1.4rem 1.1rem;
+    }
+
+    .receipt-top-stripe {
+        margin: -1.4rem -1.1rem 1.2rem -1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .slot-grid-layout {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .brand-title {
+        font-size: 1.08rem;
+    }
+
+    .service-card-clean {
+        padding: 1.1rem;
+    }
+
+    .receipt-specs-table {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .spec-cell {
+        padding: 6px 8px;
+    }
+
+    .spec-cell-label {
+        font-size: 0.65rem;
+    }
+
+    .spec-cell-value {
+        font-size: 0.82rem;
+    }
+}
+
+/* ==========================================================================
+   Google / Gmail Authentication Styles
+   ========================================================================== */
+.btn-signin-nav {
+    background-color: var(--surface-white);
+    border: 1.5px solid var(--border-soft);
+    color: var(--brand-ink);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-signin-nav:hover {
+    border-color: var(--brand-terracotta);
+    color: var(--brand-terracotta);
+    box-shadow: 0 2px 8px rgba(192, 82, 52, 0.15);
+}
+
+.btn-signin-nav i {
+    color: #ea4335; /* Google Red */
+    font-size: 0.95rem;
+}
+
+.user-profile-chip {
+    background-color: var(--canvas-bg);
+    border: 1.5px solid var(--border-soft);
+    padding: 4px 12px 4px 5px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.user-profile-chip:hover {
+    border-color: var(--brand-terracotta);
+    background-color: var(--surface-white);
+}
+
+.user-avatar-img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-chip-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--brand-ink);
+}
+
+.user-dropdown-menu {
+    border-radius: var(--radius-md);
+    padding: 6px 0;
+    min-width: 210px;
+}
+
+.auth-modal-card {
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 1.4rem 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.auth-divider span {
+    padding: 0 12px;
+}
+
+.btn-gmail-submit {
+    background-color: #ea4335;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 10px;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    border: none;
+    transition: var(--transition);
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-gmail-submit:hover {
+    background-color: #d93025;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(234, 67, 53, 0.25);
+}
+
+/* Stylist / Barber Pills */
+.stylist-pills-wrap {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    align-items: center !important;
+    margin-top: 4px !important;
+}
+
+.stylist-pill-btn {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    outline: none !important;
+    background-color: #ffffff !important;
+    border: 1.5px solid #e2ddd4 !important;
+    border-radius: 999px !important;
+    padding: 8px 16px !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    color: var(--brand-ink) !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    user-select: none !important;
+    box-shadow: 0 2px 6px rgba(28, 30, 33, 0.04) !important;
+}
+
+.stylist-pill-btn:hover {
+    border-color: var(--brand-terracotta) !important;
+    color: var(--brand-terracotta) !important;
+    background-color: #fdfaf7 !important;
+    transform: translateY(-1px);
+}
+
+.stylist-pill-btn.active {
+    background-color: var(--brand-ink) !important;
+    color: #ffffff !important;
+    border-color: var(--brand-ink) !important;
+    box-shadow: 0 4px 12px rgba(25, 27, 31, 0.25) !important;
+    transform: scale(1.02);
+}
+
+/* Slot Period Filter Tabs */
+.slot-period-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 4px 2px 8px 2px !important;
+    scrollbar-width: none !important;
+}
+
+.slot-period-tabs::-webkit-scrollbar {
+    display: none !important;
+}
+
+.slot-period-tab {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    outline: none !important;
+    background-color: #ffffff !important;
+    border: 1.5px solid #e2ddd4 !important;
+    border-radius: 999px !important;
+    padding: 8px 16px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    color: var(--text-muted) !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    transition: all 0.18s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    user-select: none !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 2px 5px rgba(28, 30, 33, 0.03) !important;
+}
+
+.slot-period-tab:hover {
+    color: var(--brand-ink) !important;
+    border-color: var(--brand-ink) !important;
+    background-color: #fdfaf7 !important;
+}
+
+.slot-period-tab.active {
+    background-color: var(--brand-terracotta) !important;
+    color: #ffffff !important;
+    border-color: var(--brand-terracotta) !important;
+    box-shadow: 0 4px 12px rgba(192, 82, 52, 0.3) !important;
+    transform: scale(1.02);
+}
+
+/* Fast Track Slot Banner */
+.next-slot-banner {
+    background-color: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: var(--radius-md);
+    padding: 8px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.available {
+    background-color: #22c55e;
+}
+
+.legend-dot.booked {
+    background-color: #9ca3af;
+}
+
+.legend-dot.selected {
+    background-color: var(--brand-terracotta);
+}
+
+.legend-dot.blocked {
+    background-color: #ef4444;
+}
+
+/* ==========================================================================
+   Live Upcoming Appointment Reminder Strip
+   ========================================================================== */
+.upcoming-reminder-strip {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #ffffff;
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    border-bottom: 2px solid var(--brand-terracotta);
+    position: sticky;
+    top: 60px;
+    z-index: 1020;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.upcoming-reminder-strip a {
+    color: #f59e0b;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+   UPI Payment QR Card
+   ========================================================================== */
+.upi-counter-card {
+    background: #f8fafc;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.upi-qr-image {
+    width: 140px;
+    height: 140px;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 6px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: block;
+    margin: 0 auto 8px auto;
+}
+
+.upi-badge-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+
+/* ==========================================================================
+   Owner Desk Stylist Workload Metrics
+   ========================================================================== */
+.owner-workload-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stylist-metric-card {
+    background: #ffffff;
+    border: 1px solid #e7dfd5;
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(28, 30, 33, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stylist-metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(28, 30, 33, 0.07);
+}
+
+.stylist-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #191b1f;
+    line-height: 1.25;
+}
+
+.stylist-role {
+    font-size: 0.78rem;
+    color: #5e646e;
+    margin-top: 2px;
+}
+
+.metric-val {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.metric-lbl {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8c939d;
+    font-weight: 700;
+}
+
+.stylist-metric-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #f4eee9;
+    color: var(--brand-terracotta);
+    font-weight: 800;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #ebdcd2;
+    flex-shrink: 0;
+}
+
+.slot-token-btn.blocked {
+    background-color: #fef2f2 !important;
+    color: #991b1b !important;
+    border-color: #fecaca !important;
+    cursor: not-allowed !important;
+    text-decoration: none !important;
+    opacity: 0.85 !important;
+}
+
+/* Barber Break & Shift Adjustment Presets & Pills */
+.break-preset-btn {
+    font-size: 0.74rem !important;
+    padding: 4px 10px !important;
+    font-weight: 600 !important;
+    border: 1px solid #d8d2c7 !important;
+    background-color: #ffffff !important;
+    color: #3b4048 !important;
+    border-radius: 999px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+.break-preset-btn:hover {
+    background-color: #fbeee9 !important;
+    border-color: var(--brand-terracotta) !important;
+    color: var(--brand-terracotta) !important;
+    transform: translateY(-1px);
+}
+
+.btn-xs {
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+}

@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuzion Salon & Grooming | Book Your Chair Online</title>
+    <meta name="description" content="Local friendly barbershop in our native bazaar. Book haircut, beard styling, head massage, and facial appointments online.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Google Identity Services SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <!-- Bootstrap 5.3 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- PWA Web App Manifest & Theme Color -->
+    <meta name="theme-color" content="#c05234">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Handcrafted Stylesheet with Cache Buster -->
+    <link rel="stylesheet" href="css/style.css?v=15.0">
+
+    <!-- Soft-Edged UI Button & Pills Core Styles -->
+    <style id="fuzion-soft-buttons">
+        /* Barber / Chair Selection Pills */
+        .stylist-pills-wrap {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 8px !important;
+            align-items: center !important;
+            margin-top: 6px !important;
+        }
+        .stylist-pill-btn {
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            outline: none !important;
+            background-color: #ffffff !important;
+            border: 1.5px solid #e2ddd4 !important;
+            border-radius: 999px !important;
+            padding: 8px 16px !important;
+            font-size: 0.84rem !important;
+            font-weight: 700 !important;
+            color: #191b1f !important;
+            cursor: pointer !important;
+            transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            user-select: none !important;
+            box-shadow: 0 2px 6px rgba(28, 30, 33, 0.04) !important;
+        }
+        .stylist-pill-btn:hover {
+            border-color: #c05234 !important;
+            color: #c05234 !important;
+            background-color: #fdfaf7 !important;
+            transform: translateY(-1px);
+        }
+        .stylist-pill-btn.active {
+            background-color: #191b1f !important;
+            color: #ffffff !important;
+            border-color: #191b1f !important;
+            box-shadow: 0 4px 12px rgba(25, 27, 31, 0.25) !important;
+            transform: scale(1.02);
+        }
+
+        /* Available Time Slot Filter Tabs */
+        .slot-period-tabs {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            gap: 8px !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            padding: 4px 2px 10px 2px !important;
+            scrollbar-width: none !important;
+        }
+        .slot-period-tabs::-webkit-scrollbar {
+            display: none !important;
+        }
+        .slot-period-tab {
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            outline: none !important;
+            background-color: #ffffff !important;
+            border: 1.5px solid #e2ddd4 !important;
+            border-radius: 999px !important;
+            padding: 8px 16px !important;
+            font-size: 0.82rem !important;
+            font-weight: 700 !important;
+            color: #5e646e !important;
+            cursor: pointer !important;
+            white-space: nowrap !important;
+            transition: all 0.18s cubic-bezier(0.25, 1, 0.5, 1) !important;
+            user-select: none !important;
+            flex-shrink: 0 !important;
+            box-shadow: 0 2px 5px rgba(28, 30, 33, 0.03) !important;
+        }
+        .slot-period-tab:hover {
+            color: #191b1f !important;
+            border-color: #191b1f !important;
+            background-color: #fdfaf7 !important;
+        }
+        .slot-period-tab.active {
+            background-color: #c05234 !important;
+            color: #ffffff !important;
+            border-color: #c05234 !important;
+            box-shadow: 0 4px 12px rgba(192, 82, 52, 0.3) !important;
+            transform: scale(1.02);
+        }
+
+        /* Date Quick Strip Shortcuts */
+        .date-quick-strip {
+            display: flex !important;
+            gap: 8px !important;
+            margin-bottom: 0.5rem !important;
+        }
+        .btn-day-shortcut {
+            flex: 1 !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            outline: none !important;
+            background-color: #ffffff !important;
+            border: 1.5px solid #e2ddd4 !important;
+            color: #5e646e !important;
+            font-size: 0.84rem !important;
+            font-weight: 700 !important;
+            padding: 8px 12px !important;
+            min-height: 40px !important;
+            border-radius: 999px !important;
+            cursor: pointer !important;
+            transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+            text-align: center !important;
+            box-shadow: 0 1px 3px rgba(28, 30, 33, 0.03) !important;
+        }
+        .btn-day-shortcut:hover {
+            border-color: #191b1f !important;
+            color: #191b1f !important;
+            background-color: #fdfaf7 !important;
+        }
+        .btn-day-shortcut.active {
+            background-color: #191b1f !important;
+            color: #ffffff !important;
+            border-color: #191b1f !important;
+            box-shadow: 0 3px 10px rgba(25, 27, 31, 0.2) !important;
+        }
+
+        /* Slot Token Buttons */
+        .slot-token-btn {
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            outline: none !important;
+            background-color: #ffffff !important;
+            border: 1.5px solid #e2ddd4 !important;
+            border-radius: 14px !important;
+            padding: 9px 4px !important;
+            font-size: 0.86rem !important;
+            font-weight: 700 !important;
+            color: #191b1f !important;
+            text-align: center !important;
+            cursor: pointer !important;
+            transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
+            user-select: none !important;
+            min-height: 44px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-shadow: 0 1px 3px rgba(28, 30, 33, 0.03) !important;
+        }
+        .slot-token-btn:hover:not(.disabled):not(.selected) {
+            border-color: #c05234 !important;
+            background-color: #fbeee9 !important;
+            color: #c05234 !important;
+            transform: translateY(-1px);
+        }
+        .slot-token-btn.selected {
+            background-color: #c05234 !important;
+            color: #ffffff !important;
+            border-color: #c05234 !important;
+            box-shadow: 0 4px 12px rgba(192, 82, 52, 0.3) !important;
+        }
+        .slot-token-btn.disabled {
+            background-color: #f5f4f0 !important;
+            border-color: #eae7df !important;
+            color: #b5b0a5 !important;
+            text-decoration: line-through !important;
+            cursor: not-allowed !important;
+            opacity: 0.6 !important;
+        }
+        .slot-token-btn.blocked {
+            background-color: #fef2f2 !important;
+            border-color: #fecaca !important;
+            color: #991b1b !important;
+            text-decoration: none !important;
+            cursor: not-allowed !important;
+            opacity: 0.85 !important;
+        }
+
+        /* Next Slot Banner */
+        .next-slot-banner {
+            background-color: #f0fdf4 !important;
+            border: 1.5px solid #bbf7d0 !important;
+            border-radius: 16px !important;
+            padding: 10px 16px !important;
+            margin-bottom: 12px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 8px !important;
+        }
+
+        /* Professional Invoice Single-Page Print Engine */
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
+        }
+        @media print {
+            html, body {
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body.modal-open {
+                overflow: visible !important;
+                height: auto !important;
+            }
+            body > *:not(#professionalInvoicePrintArea) {
+                display: none !important;
+            }
+            .modal, .modal-backdrop, .toast-container, .mobile-app-tabbar, .town-notice-strip, .fuzion-navbar, header, section, footer {
+                display: none !important;
+            }
+            #professionalInvoicePrintArea {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Town Notice Strip -->
+    <aside class="town-notice-strip">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <i class="bi bi-geo-alt-fill me-1"></i>
+                <span class="salon-address-display">Opp. Clock Tower, Main Bazaar</span>
+                <span class="mx-2 d-none d-md-inline">•</span>
+                <span class="d-none d-md-inline"><i class="bi bi-door-open-fill me-1"></i> Open Daily: 8:00 AM - 9:00 PM</span>
+            </div>
+            <div>
+                <i class="bi bi-telephone-fill me-1"></i>
+                <a href="tel:+918074761277" class="salon-phone-display">+91 80747 61277</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Navigation Bar -->
+    <nav class="fuzion-navbar" id="mainNavbar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="d-flex align-items-center gap-3 text-decoration-none" href="#" onclick="window.fuzionApp ? window.fuzionApp.handleBrandClick() : null; return false;">
+                <div class="brand-badge-box">
+                    <i class="bi bi-scissors"></i>
+                </div>
+                <div>
+                    <div class="d-flex align-items-center gap-2">
+                        <h1 class="brand-title brand-salon-name mb-0">Fuzion Salon</h1>
+                        <span id="navbarOwnerBadge" class="badge bg-warning text-dark rounded-pill fw-bold border border-warning d-none" style="font-size: 0.70rem; padding: 3px 8px;">
+                            <i class="bi bi-shop me-1"></i> Owner Desk
+                        </span>
+                    </div>
+                    <div class="brand-sub">Barbershop & Men's Grooming</div>
+                </div>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+                <a href="#servicesSection" class="nav-link-item d-none d-md-inline-block customer-nav-link">Services & Rates</a>
+                <a href="#bookingSection" class="nav-link-item d-none d-md-inline-block customer-nav-link">Book Slot</a>
+                <button type="button" class="nav-link-item border-0 bg-transparent d-none d-sm-inline-block customer-nav-link" data-bs-toggle="modal" data-bs-target="#myBookingsModal">
+                    <i class="bi bi-receipt me-1"></i> My Appointments
+                </button>
+                <div id="navbarAuthContainer" class="d-inline-flex align-items-center"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =======================================================================
+         CUSTOMER MAIN VIEW
+         ======================================================================= -->
+    <!-- Upcoming Appointment Live Reminder Strip -->
+    <div id="upcomingBookingBanner" class="upcoming-reminder-strip d-none" role="alert">
+        <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2 py-1">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-warning text-dark rounded-pill px-2 py-1 fw-bold" style="font-size: 0.72rem;">
+                    <i class="bi bi-clock-fill me-1"></i> Upcoming
+                </span>
+                <span class="small">You have an appointment on <strong id="upcomingBannerTime"></strong> <span id="upcomingBannerStylist" class="text-white-50"></span></span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" id="btnUpcomingBannerView" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1" style="font-size: 0.78rem;">
+                    <i class="bi bi-receipt me-1"></i> View Slip
+                </button>
+                <button type="button" class="btn btn-sm btn-link text-white-50 p-0 ms-1 text-decoration-none" onclick="window.fuzionApp.dismissUpcomingBanner()" aria-label="Dismiss">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main id="customerMainView">
+        
+        <!-- Hero Section -->
+        <header class="hero-warm" id="top">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <div class="hero-pill-tag">
+                            <i class="bi bi-clock-history"></i>
+                            <span>No Long Waiting In Line • Zero Rush</span>
+                        </div>
+                        <h2 class="hero-heading">
+                            Book your haircut & beard slot. <br>
+                            Your chair is <span class="highlight">ready when you arrive.</span>
+                        </h2>
+                        <p class="hero-subtext salon-tagline-display">
+                            Skip the crowded Sunday waiting benches. Pick your services, select Sai Sandeep, Vamsi, or Chakri, choose a time slot, and get instant WhatsApp confirmation.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3 mb-4">
+                            <a href="#bookingSection" class="btn btn-terracotta">
+                                <i class="bi bi-calendar-check"></i> Book Chair Now
+                            </a>
+                            <a href="#servicesSection" class="btn btn-outline-forest">
+                                <i class="bi bi-card-text"></i> View Price List
+                            </a>
+                        </div>
+
+                        <div class="hero-feature-chips">
+                            <div class="chip-item">
+                                <i class="bi bi-check2-circle"></i> Honest Native Bazaar Rates
+                            </div>
+                            <div class="chip-item">
+                                <i class="bi bi-shield-check"></i> Fresh Blade & Sanitized Towels
+                            </div>
+                            <div class="chip-item">
+                                <i class="bi bi-wallet2"></i> Pay at Salon via UPI or Cash
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Services & Price List -->
+        <section class="py-5" id="servicesSection">
+            <div class="container">
+                <div class="row align-items-end mb-4">
+                    <div class="col-md-7 mb-3 mb-md-0">
+                        <span class="text-uppercase fw-bold text-muted small letter-spacing-1">Services & Pricing</span>
+                        <h2 class="h2 mb-1">What would you like today?</h2>
+                        <p class="text-muted mb-0">Select one or more services to calculate total time and pricing.</p>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="search-box-clean">
+                            <i class="bi bi-search"></i>
+                            <input type="text" id="serviceSearchInput" placeholder="Search haircut, fade, beard, massage..." aria-label="Search services">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Pills -->
+                <div class="category-scroll-strip" id="categoryTabsContainer">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Services Grid -->
+                <div class="row g-3" id="servicesGrid">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Booking Section -->
+        <section class="py-5 bg-white border-top border-bottom" id="bookingSection">
+            <div class="container">
+                <div class="text-center max-w-700 mx-auto mb-5">
+                    <span class="text-uppercase fw-bold text-muted small">Quick 3-Step Booking</span>
+                    <h2 class="h2">Select Date & Time Slot</h2>
+                    <p class="text-muted">Pick your preferred barber and convenient time. Your slot is held exclusively for you.</p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Left Column: Form -->
+                    <div class="col-lg-7 col-xl-8">
+                        <div class="booking-panel">
+                            <form id="appointmentBookingForm" novalidate>
+                                
+                                <!-- Step 1: Selected Services -->
+                                <div class="mb-4 pb-4 border-bottom">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="mb-0 fw-bold">
+                                            <span class="step-num-icon">1</span> Selected Services
+                                        </h5>
+                                        <a href="#servicesSection" class="btn btn-sm btn-outline-dark rounded-pill py-1 px-3">
+                                            <i class="bi bi-plus-lg me-1"></i> Choose / Add Services
+                                        </a>
+                                    </div>
+
+                                    <div id="selectedServicesEmpty" class="text-center py-4 bg-light rounded-3 border">
+                                        <i class="bi bi-scissors fs-2 text-muted d-block mb-1"></i>
+                                        <p class="mb-2 text-muted small">No service selected yet.</p>
+                                        <a href="#servicesSection" class="btn btn-sm btn-terracotta rounded-pill px-3">
+                                            Pick Services from Menu ↑
+                                        </a>
+                                    </div>
+
+                                    <div id="selectedServicesList">
+                                        <!-- Selected items rendered via JS -->
+                                    </div>
+                                </div>
+
+                                <!-- Step 2: Date & Stylist -->
+                                <div class="mb-4 pb-4 border-bottom">
+                                    <h5 class="mb-3 fw-bold">
+                                        <span class="step-num-icon">2</span> Choose Day & Barber
+                                    </h5>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label-warm">
+                                                <i class="bi bi-calendar3 me-1 text-danger"></i> Appointment Day
+                                            </label>
+                                            <div class="date-quick-strip" id="dateQuickStrip">
+                                                <button type="button" class="btn-day-shortcut active" data-offset="0" onclick="window.fuzionApp.setQuickDate(0)" id="btnDayToday">Today</button>
+                                                <button type="button" class="btn-day-shortcut" data-offset="1" onclick="window.fuzionApp.setQuickDate(1)" id="btnDayTomorrow">Tomorrow</button>
+                                                <button type="button" class="btn-day-shortcut" data-offset="2" onclick="window.fuzionApp.setQuickDate(2)" id="btnDayAfter">Day After</button>
+                                            </div>
+                                            <input type="date" id="bookingDatePicker" class="form-input-warm" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label-warm">
+                                                <i class="bi bi-person-badge me-1 text-primary"></i> Barber / Chair
+                                            </label>
+                                            <div class="stylist-pills-wrap" id="stylistPillsContainer">
+                                                <!-- Rendered via JS -->
+                                            </div>
+                                            <!-- Fallback select for accessibility -->
+                                            <select id="bookingStylistSelect" class="form-select-warm d-none">
+                                                <!-- Populated dynamically via JS -->
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3: Slots -->
+                                <div class="mb-4 pb-4 border-bottom" id="slotsContainer">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="mb-0 fw-bold">
+                                            <span class="step-num-icon">3</span> Available Time Slots
+                                        </h5>
+                                        <div class="slot-legend d-flex align-items-center gap-2 small text-muted">
+                                            <span class="d-inline-flex align-items-center"><span class="legend-dot available me-1"></span>Available</span>
+                                            <span class="d-inline-flex align-items-center"><span class="legend-dot booked me-1"></span>Booked</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Next Open Slot Highlight -->
+                                    <div id="nextSlotBannerContainer">
+                                        <!-- Rendered dynamically via JS -->
+                                    </div>
+
+                                    <!-- Period Tabs (All / Morning / Afternoon / Evening) -->
+                                    <div class="slot-period-tabs mb-3" id="slotPeriodTabs">
+                                        <button type="button" class="slot-period-tab active" data-period="all" onclick="window.fuzionApp.setSlotPeriod('all')">
+                                            ⚡ All Slots
+                                        </button>
+                                        <button type="button" class="slot-period-tab" data-period="morning" onclick="window.fuzionApp.setSlotPeriod('morning')">
+                                            🌅 Morning (8 AM - 1 PM)
+                                        </button>
+                                        <button type="button" class="slot-period-tab" data-period="afternoon" onclick="window.fuzionApp.setSlotPeriod('afternoon')">
+                                            ☀️ Afternoon (1 PM - 5 PM)
+                                        </button>
+                                        <button type="button" class="slot-period-tab" data-period="evening" onclick="window.fuzionApp.setSlotPeriod('evening')">
+                                            🌙 Evening (5 PM - 9 PM)
+                                        </button>
+                                    </div>
+
+                                    <!-- Unified Responsive Slot Grid -->
+                                    <div class="slot-grid-layout" id="allSlotsGrid">
+                                        <!-- Slot buttons rendered via JS -->
+                                    </div>
+
+                                    <!-- Hidden legacy grids for fallback -->
+                                    <div id="morningSlotsGrid" class="d-none"></div>
+                                    <div id="afternoonSlotsGrid" class="d-none"></div>
+                                    <div id="eveningSlotsGrid" class="d-none"></div>
+                                </div>
+
+                                <!-- Step 4: Contact Details -->
+                                <div>
+                                    <h5 class="mb-3 fw-bold">
+                                        <span class="step-num-icon">4</span> Customer Details
+                                    </h5>
+                                    
+                                    <!-- Google Account Auto-fill Info Banner -->
+                                    <div id="bookingAuthBanner"></div>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label-warm" for="customerNameInput">
+                                                Your Name *
+                                            </label>
+                                            <input type="text" class="form-input-warm" id="customerNameInput" placeholder="Enter your name" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label-warm" for="customerPhoneInput">
+                                                WhatsApp Number *
+                                            </label>
+                                            <input type="tel" class="form-input-warm" id="customerPhoneInput" placeholder="Enter 10-digit mobile number" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label-warm" for="customerNotesInput">
+                                                Style Note (Optional)
+                                            </label>
+                                            <input type="text" class="form-input-warm" id="customerNotesInput" placeholder="e.g. low fade, trimmed beard, quick cut">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-check form-switch mt-3 mb-2 p-2 px-3 bg-light rounded-3 d-flex align-items-center justify-content-between border">
+                                     <label class="form-check-label small fw-semibold text-dark mb-0" for="autoAddToGoogleCalendarCheck">
+                                         <i class="bi bi-calendar2-plus text-danger me-1"></i> Auto-add appointment to Google Calendar
+                                     </label>
+                                     <input class="form-check-input ms-0" type="checkbox" role="switch" id="autoAddToGoogleCalendarCheck" checked style="cursor: pointer;">
+                                 </div>
+
+                                 <div class="mt-3 pt-1">
+                                     <button type="submit" id="btnSubmitBooking" class="btn btn-terracotta w-100 py-3 fs-5 shadow-sm" disabled>
+                                         <i class="bi bi-check-circle-fill me-2"></i> Book Chair • Please Select Service
+                                     </button>
+                                     <div class="text-center text-muted small mt-2">
+                                         <i class="bi bi-shield-check text-success me-1"></i> Pay after haircut at the salon counter (Cash / GPay / PhonePe) • Free cancellation
+                                     </div>
+                                 </div>
+                             </form>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Sticky Summary -->
+                    <div class="col-lg-5 col-xl-4">
+                        <div class="summary-sticky-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="mb-0 fw-bold">Booking Details</h5>
+                                <span class="badge bg-secondary text-white rounded-pill" id="selectedServicesCountBadge">0 services</span>
+                            </div>
+
+                            <div class="total-fare-box">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="text-muted small">Estimated Time:</span>
+                                    <span class="fw-bold booking-total-duration">0 mins</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-muted small">Total at Salon:</span>
+                                    <span class="h4 text-dark fw-bold mb-0 booking-total-amount">₹0</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="text-uppercase text-muted small fw-bold">Chosen Slot</div>
+                                <div class="fw-bold text-dark fs-6" id="bookingSelectedSlotSummary">Please choose a slot</div>
+                            </div>
+
+                            <div class="p-3 bg-light rounded-3 mb-3 border">
+                                <div class="d-flex gap-3 align-items-center">
+                                    <i class="bi bi-check-circle text-success fs-3"></i>
+                                    <div>
+                                        <div class="fw-bold small">Pay After Haircut</div>
+                                        <div class="text-muted small">Pay directly at the counter via Google Pay, PhonePe or Cash.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-3 bg-light rounded-3 border">
+                                <div class="d-flex gap-3 align-items-center">
+                                    <i class="bi bi-whatsapp text-success fs-3"></i>
+                                    <div>
+                                        <div class="fw-bold small">Instant WhatsApp Sync</div>
+                                        <div class="text-muted small">Send a 1-tap message to the salon desk right after booking.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Floating Dock -->
+        <div class="mobile-bottom-dock" id="mobileBookingDrawer">
+            <div>
+                <span class="badge bg-dark text-white me-1" id="mobileDrawerCount">0 items</span>
+                <span class="fw-bold text-dark fs-5" id="mobileDrawerTotal">₹0</span>
+            </div>
+            <a href="#bookingSection" class="btn btn-terracotta btn-sm">
+                Proceed to Book <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- =======================================================================
+         SALON OWNER DESK VIEW (Admin Portal)
+         ======================================================================= -->
+    <section class="py-4 owner-view-wrapper" id="ownerMainView">
+        <div class="container">
+            
+            <div class="d-flex flex-wrap justify-content-between align-items-center bg-white border rounded-4 p-4 mb-4 shadow-sm">
+                <div>
+                    <span class="badge bg-dark text-white mb-1"><i class="bi bi-shop"></i> CASH COUNTER / DESK</span>
+                    <h2 class="h3 mb-0 brand-salon-name">Fuzion Salon</h2>
+                    <p class="text-muted mb-0 small">Appointments, customer notifications, and daily slot planner.</p>
+                </div>
+                <div class="d-flex gap-2 mt-3 mt-md-0 flex-wrap">
+                    <button class="btn btn-sm btn-terracotta" data-bs-toggle="modal" data-bs-target="#walkInEntryModal">
+                        <i class="bi bi-person-plus-fill me-1"></i> + Walk-In Entry
+                    </button>
+                    <button class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#blockSlotModal" onclick="window.fuzionApp.openWorkerBreakModal('stylist-1')">
+                        <i class="bi bi-cup-hot-fill me-1"></i> Breaks & Shift Adjust
+                    </button>
+                    <button class="btn btn-sm btn-outline-success" onclick="window.fuzionApp.exportBookingsToCSV()">
+                        <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" id="btnToggleAudioChime" onclick="window.fuzionApp.toggleAudioChime()">
+                        <i class="bi bi-bell-fill me-1"></i> Sound: ON
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="window.fuzionAuth ? window.fuzionAuth.signOut() : null">
+                        <i class="bi bi-box-arrow-right"></i> Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="metric-tile">
+                        <div class="metric-icon-box terracotta">
+                            <i class="bi bi-calendar2-check"></i>
+                        </div>
+                        <div>
+                            <div class="h3 fw-bold mb-0" id="adminStatTotal">0</div>
+                            <div class="text-muted small fw-bold text-uppercase">Total Bookings</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="metric-tile">
+                        <div class="metric-icon-box green">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div>
+                            <div class="h3 fw-bold mb-0" id="adminStatToday">0</div>
+                            <div class="text-muted small fw-bold text-uppercase">Today's Slots</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="metric-tile">
+                        <div class="metric-icon-box amber">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+                        <div>
+                            <div class="h3 fw-bold mb-0" id="adminStatPending">0</div>
+                            <div class="text-muted small fw-bold text-uppercase">Pending</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="metric-tile">
+                        <div class="metric-icon-box dark">
+                            <i class="bi bi-currency-rupee"></i>
+                        </div>
+                        <div>
+                            <div class="h3 fw-bold mb-0" id="adminStatRevenue">₹0</div>
+                            <div class="text-muted small fw-bold text-uppercase">Expected Revenue</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stylist Workload Breakdown -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold mb-0 text-dark small text-uppercase">
+                        <i class="bi bi-person-workspace me-1 text-danger"></i> Today's Stylist & Chair Workload
+                    </h6>
+                    <span class="text-muted small" id="stylistWorkloadDateLabel">Live chair activity</span>
+                </div>
+                <div class="owner-workload-grid" id="ownerWorkloadContainer">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Appointments Table Card -->
+            <div class="bg-white border rounded-4 p-4 mb-4 shadow-sm">
+                <div class="row align-items-center mb-3">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <h4 class="h5 mb-0 fw-bold">Customer Appointments</h4>
+                        <span class="text-muted small">Updated in real-time with customer bookings</span>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex gap-2 justify-content-md-end flex-wrap">
+                            <select id="adminFilterDate" class="form-select form-select-sm form-select-warm w-auto">
+                                <option value="all">All Dates</option>
+                                <option value="today">Today Only</option>
+                                <option value="tomorrow">Tomorrow Only</option>
+                            </select>
+                            <select id="adminFilterStatus" class="form-select form-select-sm form-select-warm w-auto">
+                                <option value="all">All Statuses</option>
+                                <option value="confirmed">Confirmed</option>
+                                <option value="pending">Pending</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktop Table View (visible on md+) -->
+                <div class="table-responsive d-none d-md-block">
+                    <table class="owner-table-clean">
+                        <thead>
+                            <tr>
+                                <th>Ref & Date</th>
+                                <th>Customer</th>
+                                <th>Time & Barber</th>
+                                <th>Services</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminAppointmentsTableBody">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Card View (visible on < md) -->
+                <div class="d-md-none" id="adminAppointmentsMobileCards">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <div id="adminTableEmpty" class="text-center py-5 text-muted" style="display: none;">
+                    <i class="bi bi-calendar-x fs-2 text-muted d-block mb-2"></i>
+                    <h6 class="fw-bold text-dark">No appointments yet</h6>
+                    <p class="small text-muted mb-0">New online customer bookings and counter walk-in entries will appear here in real-time.</p>
+                </div>
+            </div>
+
+            <!-- Salon Desk Settings -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="bg-white border rounded-4 p-4 shadow-sm">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-gear-fill me-2 text-muted"></i> Salon Contact & WhatsApp Setup
+                        </h5>
+                        <form id="salonSettingsForm">
+                            <div class="mb-3">
+                                <label class="form-label-warm">Salon Name</label>
+                                <input type="text" class="form-input-warm" id="settingSalonName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label-warm">Owner Name</label>
+                                <input type="text" class="form-input-warm" id="settingOwnerName" placeholder="e.g. Sai Sandeep" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label-warm">Owner WhatsApp Number (Receives customer bookings)</label>
+                                <input type="tel" class="form-input-warm" id="settingWhatsappPhone" placeholder="e.g. 918074761277" required>
+                                <div class="text-muted small mt-1">International format without '+' (e.g., 918074761277 for India).</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label-warm">Authorized Owner Google Accounts</label>
+                                <input type="text" class="form-input-warm" id="settingOwnerEmails" placeholder="e.g. saivinay1306@gmail.com, fuzionsalon@gmail.com">
+                                <div class="text-muted small mt-1">Comma-separated Gmail addresses permitted to access the Owner Desk.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label-warm">Salon Address / Landmark</label>
+                                <textarea class="form-input-warm" id="settingAddress" rows="2" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-terracotta btn-sm">
+                                <i class="bi bi-check-lg"></i> Update Details
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="bg-white border rounded-4 p-4 shadow-sm">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-info-circle me-2 text-primary"></i> Daily Counter Tips
+                        </h5>
+                        <ul class="text-muted small ps-3 mb-0" style="line-height: 1.8;">
+                            <li>When a customer books, their slot turns grey on the website so no one else can double-book it.</li>
+                            <li>Click the green <strong class="text-dark">"Notify"</strong> button on any customer row to send them a warm WhatsApp confirmation message in 1-tap.</li>
+                            <li>Once the customer finishes their haircut and pays, click <strong class="text-dark">"Complete"</strong> to keep your day's records tidy.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-white border-top mt-5" id="contactFooter">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-scissors text-danger fs-4"></i>
+                        <h4 class="brand-title brand-salon-name mb-0">Fuzion Salon</h4>
+                    </div>
+                    <p class="text-muted small salon-tagline-display mb-3">
+                        Your friendly neighborhood barbershop. Honest haircuts, sharp beards & relaxing care.
+                    </p>
+                    <div class="text-muted small">
+                        &copy; 2026 <span class="brand-salon-name">Fuzion Salon</span>. Made for our hometown.
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <h6 class="text-dark fw-bold text-uppercase small mb-3">Visit Our Salon</h6>
+                    <p class="text-muted small mb-2">
+                        <i class="bi bi-geo-alt text-danger me-2"></i>
+                        <span class="salon-address-display">Shop No. 4, Opp. Clock Tower, Main Bazaar</span>
+                    </p>
+                    <p class="text-muted small mb-2">
+                        <i class="bi bi-clock text-primary me-2"></i>
+                        <span class="salon-hours-display">08:00 AM - 09:00 PM (Daily)</span>
+                    </p>
+                    <p class="text-muted small mb-0">
+                        <i class="bi bi-telephone text-success me-2"></i>
+                        <a href="tel:+918074761277" class="salon-phone-display text-dark text-decoration-none fw-bold">+91 80747 61277</a>
+                    </p>
+                </div>
+
+                <div class="col-md-3">
+                    <h6 class="text-dark fw-bold text-uppercase small mb-3">Navigation</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2"><a href="#servicesSection" class="text-muted">Services & Price List</a></li>
+                        <li class="mb-2"><a href="#bookingSection" class="text-muted">Book Chair Online</a></li>
+                        <li class="mb-2"><a href="#myBookingsModal" data-bs-toggle="modal" class="text-muted">Find My Appointment</a></li>
+                        <li class="mb-0"><a href="#" onclick="window.fuzionApp.toggleOwnerMode(true); return false;" class="text-dark fw-bold">Counter Desk Login</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =======================================================================
+         MODAL: Appointment Slip (Physical receipt design)
+         ======================================================================= -->
+    <div class="modal fade" id="bookingConfirmationModal" tabindex="-1" aria-labelledby="bookingConfirmationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 bg-transparent">
+                <div class="real-receipt-card" id="appointmentSlipContent">
+                    <div class="receipt-top-stripe"></div>
+
+                    <div class="text-center mb-3">
+                        <h4 class="fw-bold mb-0 brand-salon-name">Fuzion Salon</h4>
+                        <div class="text-muted small salon-address-display">Opp. Clock Tower, Main Bazaar</div>
+                        <div class="text-muted small">Ph: <span class="salon-phone-display">+91 80747 61277</span></div>
+                        <div class="mt-2">
+                            <span class="receipt-ref-code" id="slipRefId">FZ-2026-101</span>
+                        </div>
+                    </div>
+
+                    <div class="receipt-specs-table">
+                        <div class="spec-cell">
+                            <div class="spec-cell-label">Customer</div>
+                            <div class="spec-cell-value" id="slipCustomerName">-</div>
+                        </div>
+                        <div class="spec-cell">
+                            <div class="spec-cell-label">Phone</div>
+                            <div class="spec-cell-value" id="slipCustomerPhone">-</div>
+                        </div>
+                        <div class="spec-cell">
+                            <div class="spec-cell-label">Date</div>
+                            <div class="spec-cell-value" id="slipDate">-</div>
+                        </div>
+                        <div class="spec-cell">
+                            <div class="spec-cell-label">Slot Time</div>
+                            <div class="spec-cell-value text-success" id="slipTime">-</div>
+                        </div>
+                        <div class="spec-cell">
+                            <div class="spec-cell-label">Barber</div>
+                            <div class="spec-cell-value" id="slipStylist">-</div>
+                        </div>
+                        <div class="spec-cell">
+                            <div class="spec-cell-label">Est. Time</div>
+                            <div class="spec-cell-value" id="slipDuration">-</div>
+                        </div>
+                    </div>
+
+                    <div class="border-top border-bottom py-2 my-3">
+                        <div class="text-uppercase text-muted small fw-bold mb-2">Booked Services</div>
+                        <div id="slipServicesItems">
+                            <!-- Populated dynamically -->
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top">
+                            <span class="fw-bold">Total Payable at Salon:</span>
+                            <span class="h5 fw-bold text-danger mb-0" id="slipTotal">₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 small">
+                        <span class="text-muted">Notes: </span>
+                        <span class="fw-bold" id="slipNotes">None</span>
+                    </div>
+
+                    <!-- Dynamic Counter UPI Scan & Pay Card -->
+                    <div id="slipUpiContainer" class="upi-counter-card mb-3">
+                        <!-- Injected via JS -->
+                    </div>
+
+                    <div class="text-center text-muted small mb-4">
+                        Please show this ticket or your name at the salon counter.
+                    </div>
+
+                    <div class="d-flex flex-column gap-2 no-print">
+                        <div id="slipStatusNoticeContainer"></div>
+                        <a href="#" id="btnNotifySalonWhatsApp" class="btn btn-wa-green w-100 justify-content-center">
+                            <i class="bi bi-whatsapp"></i> Send Booking to Salon on WhatsApp
+                        </a>
+                        <a href="#" id="btnAddToGoogleCalendar" target="_blank" class="btn btn-outline-primary w-100 justify-content-center d-flex align-items-center gap-2 rounded-pill py-2 fw-semibold">
+                            <i class="bi bi-calendar-plus-fill text-primary"></i> <span>Add to Google Calendar</span>
+                        </a>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-dark btn-sm flex-fill" id="btnPrintSlip">
+                                <i class="bi bi-printer-fill me-1"></i> Print Tax Invoice
+                            </button>
+                            <button type="button" class="btn btn-outline-danger btn-sm flex-fill" id="btnCancelSlipAppointment">
+                                <i class="bi bi-x-circle"></i> Cancel Slot
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL: "My Profile / Google Details"
+         ======================================================================= -->
+    <div class="modal fade" id="userProfileModal" tabindex="-1" aria-labelledby="userProfileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-md">
+            <div class="modal-content rounded-4 shadow border-0 overflow-hidden">
+                <!-- Header with warm gradient background -->
+                <div class="p-4 text-center position-relative" style="background: linear-gradient(135deg, #fdf6f0 0%, #faede5 100%); border-bottom: 1px solid #ebdcd2;">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                    
+                    <div class="position-relative d-inline-block mb-2">
+                        <img id="profileModalAvatar" src="" class="rounded-circle shadow-sm" width="80" height="80" style="object-fit: cover; border: 3.5px solid #c05234;" alt="Google Profile Photo">
+                        <span class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle p-1 d-flex align-items-center justify-content-center" style="width: 26px; height: 26px; font-size: 0.8rem;" title="Google Account Connected">
+                            <i class="bi bi-google"></i>
+                        </span>
+                    </div>
+
+                    <h5 class="fw-bold text-dark mb-1 d-flex align-items-center justify-content-center gap-1">
+                        <span id="profileModalName">-</span>
+                        <i class="bi bi-patch-check-fill text-primary fs-6" title="Verified by Google"></i>
+                    </h5>
+                    <div class="text-muted small" id="profileModalEmail">-</div>
+
+                    <div class="mt-2 d-flex justify-content-center gap-2">
+                        <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-3 py-1" id="profileModalProviderBadge">
+                            <i class="bi bi-google me-1"></i> Google Sign-In
+                        </span>
+                        <span class="badge rounded-pill bg-dark text-white px-3 py-1" id="profileModalRoleBadge">
+                            Customer
+                        </span>
+                    </div>
+                </div>
+
+                <div class="modal-body p-4">
+                    <h6 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-person-lines-fill text-danger"></i> Google Account Details
+                    </h6>
+
+                    <div class="table-responsive">
+                        <table class="table table-sm table-borderless align-middle mb-0">
+                            <tbody>
+                                <tr class="border-bottom">
+                                    <td class="text-muted small py-2" style="width: 42%;"><i class="bi bi-person me-1"></i> First Name</td>
+                                    <td class="fw-semibold small py-2 text-end text-dark" id="profileModalFirstName">-</td>
+                                </tr>
+                                <tr class="border-bottom">
+                                    <td class="text-muted small py-2"><i class="bi bi-person me-1"></i> Last Name</td>
+                                    <td class="fw-semibold small py-2 text-end text-dark" id="profileModalLastName">-</td>
+                                </tr>
+                                <tr class="border-bottom">
+                                    <td class="text-muted small py-2"><i class="bi bi-envelope-check me-1"></i> Email Status</td>
+                                    <td class="fw-semibold small py-2 text-end text-success" id="profileModalVerifiedStatus">
+                                        <i class="bi bi-check-circle-fill me-1"></i> Verified by Google
+                                    </td>
+                                </tr>
+                                <tr class="border-bottom">
+                                    <td class="text-muted small py-2"><i class="bi bi-translate me-1"></i> Account Locale</td>
+                                    <td class="fw-semibold small py-2 text-end text-dark" id="profileModalLocale">en</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted small py-2"><i class="bi bi-telephone me-1"></i> Linked Phone</td>
+                                    <td class="fw-semibold small py-2 text-end text-dark" id="profileModalPhone">None</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="button" class="btn btn-outline-dark btn-sm flex-fill rounded-pill py-2" onclick="window.fuzionAuth.closeUserProfileModal(); window.fuzionAuth.openMyAppointments();">
+                            <i class="bi bi-ticket-perforated me-1 text-danger"></i> My Appointments
+                        </button>
+                        <button type="button" class="btn btn-outline-danger btn-sm rounded-pill py-2 px-3" onclick="window.fuzionAuth.closeUserProfileModal(); window.fuzionAuth.signOut();">
+                            <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL: "My Appointments" Lookup
+         ======================================================================= -->
+    <div class="modal fade" id="myBookingsModal" tabindex="-1" aria-labelledby="myBookingsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-3 rounded-4 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="myBookingsModalLabel">
+                        <i class="bi bi-receipt me-2 text-danger"></i> Look Up Your Appointment
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted small">Enter your mobile number to view your booked appointments.</p>
+                    <form onsubmit="window.fuzionApp.handleSearchMyBookings(event); return false;">
+                        <div class="input-group mb-3">
+                            <input type="tel" id="lookupPhoneInput" class="form-control form-input-warm" placeholder="Enter registered mobile number" required>
+                            <button class="btn btn-terracotta" type="submit">
+                                <i class="bi bi-search"></i> Search
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="myBookingsResults" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+        <div id="appLiveToast" class="toast align-items-center text-dark bg-white border shadow" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center">
+                    <i id="appToastIcon" class="bi bi-info-circle text-primary me-2"></i>
+                    <span id="appToastBody">Notification message</span>
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL: Google / Gmail Sign-In & Sign-Up
+         ======================================================================= -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content auth-modal-card p-4 shadow-lg border-0">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="brand-badge-box" style="width: 32px; height: 32px; font-size: 1rem;">
+                            <i class="bi bi-scissors"></i>
+                        </div>
+                        <h5 class="fw-bold mb-0">Sign In to Fuzion Salon</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <p class="text-muted small mb-3">
+                    Sign in with your Google or Gmail account to link appointments, view tickets, and get direct WhatsApp confirmation.
+                </p>
+
+                <!-- Official Google Identity Services Button -->
+                <div class="d-flex justify-content-center my-2" id="googleSignInBtnDiv">
+                    <!-- Google Button Rendered by SDK -->
+                </div>
+
+                <div class="auth-divider">
+                    <span>or continue with your Gmail</span>
+                </div>
+
+                <div id="authErrorMessage" class="alert alert-danger py-2 small mb-3" style="display: none;"></div>
+
+                <form id="quickGmailLoginForm">
+                    <div class="mb-3">
+                        <label class="form-label-warm" for="authGmailNameInput">Your Name</label>
+                        <input type="text" class="form-input-warm" id="authGmailNameInput" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label-warm" for="authGmailEmailInput">Gmail Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0 text-danger"><i class="bi bi-envelope-at-fill"></i></span>
+                            <input type="email" class="form-input-warm border-start-0" id="authGmailEmailInput" placeholder="yourname@gmail.com" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label-warm" for="authGmailPhoneInput">Mobile Number (Optional)</label>
+                        <input type="tel" class="form-input-warm" id="authGmailPhoneInput" placeholder="10-digit mobile number">
+                    </div>
+
+                    <button type="submit" class="btn-gmail-submit">
+                        <i class="bi bi-google"></i>
+                        <span>Continue with Gmail</span>
+                    </button>
+                </form>
+
+                <div class="text-center text-muted small mt-3" style="font-size: 0.75rem;">
+                    🔒 Safe & Private. We never spam your inbox.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL: Quick Walk-in Counter Entry (Owner Desk)
+         ======================================================================= -->
+    <div class="modal fade" id="walkInEntryModal" tabindex="-1" aria-labelledby="walkInEntryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4 rounded-4 shadow border-0">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2" id="walkInEntryModalLabel">
+                        <i class="bi bi-person-plus-fill text-danger"></i> Express Walk-In Entry
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <p class="text-muted small mb-3">
+                    Quickly log a chair walk-in without a customer account. Holds the slot and adds to daily counter revenue.
+                </p>
+                <form id="walkInBookingForm" onsubmit="window.fuzionApp.handleWalkInSubmit(event); return false;">
+                    <div class="row g-2 mb-3">
+                        <div class="col-7">
+                            <label class="form-label-warm">Customer Name</label>
+                            <input type="text" class="form-input-warm" id="walkInCustomerName" placeholder="e.g. Walk-in Guest" required>
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label-warm">Mobile (Optional)</label>
+                            <input type="tel" class="form-input-warm" id="walkInCustomerPhone" placeholder="10 digits">
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label-warm">Barber / Chair</label>
+                            <select id="walkInStylistSelect" class="form-select form-select-warm" required>
+                                <option value="stylist-1">Sai Sandeep (Owner & Master Stylist)</option>
+                                <option value="stylist-2">Vamsi (Senior Stylist)</option>
+                                <option value="stylist-3">Chakri (Styling Specialist)</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label-warm">Time Slot</label>
+                            <select id="walkInTimeSlot" class="form-select form-select-warm" required>
+                                <option value="08:00 AM">08:00 AM</option>
+                                <option value="08:30 AM">08:30 AM</option>
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="09:30 AM">09:30 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="10:30 AM">10:30 AM</option>
+                                <option value="11:00 AM" selected>11:00 AM</option>
+                                <option value="11:30 AM">11:30 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="12:30 PM">12:30 PM</option>
+                                <option value="01:00 PM">01:00 PM</option>
+                                <option value="01:30 PM">01:30 PM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="02:30 PM">02:30 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="03:30 PM">03:30 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                                <option value="04:30 PM">04:30 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                                <option value="05:30 PM">05:30 PM</option>
+                                <option value="06:00 PM">06:00 PM</option>
+                                <option value="06:30 PM">06:30 PM</option>
+                                <option value="07:00 PM">07:00 PM</option>
+                                <option value="07:30 PM">07:30 PM</option>
+                                <option value="08:00 PM">08:00 PM</option>
+                                <option value="08:30 PM">08:30 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label-warm mb-1">Quick Select Services</label>
+                        <div class="d-flex flex-wrap gap-2" id="walkInServicesChecklist">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-3 mb-3 border">
+                        <div>
+                            <div class="text-muted small">Estimated Total</div>
+                            <h4 class="fw-bold mb-0 text-dark" id="walkInTotalAmount">₹150</h4>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="walkInPaidCheck" checked>
+                            <label class="form-check-label small fw-semibold" for="walkInPaidCheck">Paid at Counter</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-terracotta w-100 py-2 fw-semibold">
+                        <i class="bi bi-check2-circle me-1"></i> Confirm Walk-In & Block Chair
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         MODAL: Barber Breaks & Shift Timing Adjustments (Owner Desk)
+         ======================================================================= -->
+    <div class="modal fade" id="blockSlotModal" tabindex="-1" aria-labelledby="blockSlotModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content p-4 rounded-4 shadow border-0">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2" id="blockSlotModalLabel">
+                        <i class="bi bi-cup-hot-fill text-warning"></i> Barber Breaks & Shift Timing Adjustments
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <p class="text-muted small mb-3">
+                    Customize worker shifts, lunch breaks, tea intervals, or day-off hours. Bookings during these times will be instantly locked in the customer booking calendar.
+                </p>
+
+                <!-- Quick Presets Toolbar -->
+                <div class="mb-3 p-3 rounded-3 bg-light border">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-bold text-dark"><i class="bi bi-lightning-charge-fill text-warning me-1"></i> Quick 1-Tap Presets</span>
+                        <span class="text-muted" style="font-size: 0.72rem;">Click to auto-fill time range</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2" id="breakPresetPillsContainer">
+                        <button type="button" class="break-preset-btn" onclick="window.fuzionApp.applyBreakPreset('tea30')">☕ 30m Tea Break (Next Open)</button>
+                        <button type="button" class="break-preset-btn" onclick="window.fuzionApp.applyBreakPreset('lunch1')">🍱 1-Hr Lunch (01:00 - 02:00 PM)</button>
+                        <button type="button" class="break-preset-btn" onclick="window.fuzionApp.applyBreakPreset('lunch130')">🍱 1-Hr Lunch (01:30 - 02:30 PM)</button>
+                        <button type="button" class="break-preset-btn" onclick="window.fuzionApp.applyBreakPreset('lunch2')">🍱 1-Hr Lunch (02:00 - 03:00 PM)</button>
+                        <button type="button" class="break-preset-btn" onclick="window.fuzionApp.applyBreakPreset('lateIn')">🌅 Late Shift In (08:00 - 10:30 AM)</button>
+                        <button type="button" class="break-preset-btn" onclick="window.fuzionApp.applyBreakPreset('earlyOut')">🌇 Early Shift Out (06:00 - 09:00 PM)</button>
+                        <button type="button" class="break-preset-btn text-danger border-danger-subtle" onclick="window.fuzionApp.applyBreakPreset('fullDay')">🏖️ Full Day Off (All Day)</button>
+                    </div>
+                </div>
+
+                <form id="blockSlotForm" onsubmit="window.fuzionApp.handleBlockSlotSubmit(event); return false;">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label-warm">Barber / Chair</label>
+                            <select id="blockSlotStylist" class="form-select form-select-warm" onchange="window.fuzionApp.updateBreakPreview()">
+                                <option value="stylist-1">Sai Sandeep (Owner & Master Stylist)</option>
+                                <option value="stylist-2">Vamsi (Senior Stylist)</option>
+                                <option value="stylist-3">Chakri (Styling Specialist)</option>
+                                <option value="any">All Chairs (Whole Salon Break)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label-warm">Date</label>
+                            <div class="input-group">
+                                <input type="date" class="form-input-warm form-control" id="blockSlotDate" required onchange="window.fuzionApp.updateBreakPreview()">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.fuzionApp.setBreakModalDate('today')">Today</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.fuzionApp.setBreakModalDate('tomorrow')">Tomorrow</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time Range Selection -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label-warm">Start Time (From)</label>
+                            <select id="blockSlotStartTime" class="form-select form-select-warm" required onchange="window.fuzionApp.updateBreakPreview()">
+                                <option value="08:00 AM">08:00 AM</option>
+                                <option value="08:30 AM">08:30 AM</option>
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="09:30 AM">09:30 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="10:30 AM">10:30 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="11:30 AM">11:30 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="12:30 PM">12:30 PM</option>
+                                <option value="01:00 PM">01:00 PM</option>
+                                <option value="01:30 PM" selected>01:30 PM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="02:30 PM">02:30 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="03:30 PM">03:30 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                                <option value="04:30 PM">04:30 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                                <option value="05:30 PM">05:30 PM</option>
+                                <option value="06:00 PM">06:00 PM</option>
+                                <option value="06:30 PM">06:30 PM</option>
+                                <option value="07:00 PM">07:00 PM</option>
+                                <option value="07:30 PM">07:30 PM</option>
+                                <option value="08:00 PM">08:00 PM</option>
+                                <option value="08:30 PM">08:30 PM</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label-warm">End Time (Until)</label>
+                            <select id="blockSlotEndTime" class="form-select form-select-warm" required onchange="window.fuzionApp.updateBreakPreview()">
+                                <option value="08:30 AM">08:30 AM</option>
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="09:30 AM">09:30 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="10:30 AM">10:30 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="11:30 AM">11:30 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="12:30 PM">12:30 PM</option>
+                                <option value="01:00 PM">01:00 PM</option>
+                                <option value="01:30 PM">01:30 PM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="02:30 PM" selected>02:30 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="03:30 PM">03:30 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                                <option value="04:30 PM">04:30 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                                <option value="05:30 PM">05:30 PM</option>
+                                <option value="06:00 PM">06:00 PM</option>
+                                <option value="06:30 PM">06:30 PM</option>
+                                <option value="07:00 PM">07:00 PM</option>
+                                <option value="07:30 PM">07:30 PM</option>
+                                <option value="08:00 PM">08:00 PM</option>
+                                <option value="08:30 PM">08:30 PM</option>
+                                <option value="09:00 PM">09:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Live Breakdown Preview -->
+                    <div id="blockSlotRangePreview" class="p-2.5 rounded-3 mb-3 border bg-light d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-info-circle-fill text-primary"></i>
+                            <span class="small" id="blockSlotPreviewText">Loading timing preview...</span>
+                        </div>
+                        <span class="badge bg-dark rounded-pill px-2.5 py-1" id="blockSlotCountBadge">2 slots</span>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label-warm">Reason / Category</label>
+                            <select id="blockSlotReason" class="form-select form-select-warm" onchange="window.fuzionApp.updateBreakPreview()">
+                                <option value="Lunch Break">Lunch Break</option>
+                                <option value="Tea & Rest Break">Tea & Rest Break</option>
+                                <option value="Shift Adjustment">Shift Timing Adjustment</option>
+                                <option value="Personal Errand">Personal Errand / Doctor Visit</option>
+                                <option value="Sanitization & Sterilization">Sanitization & Chair Maintenance</option>
+                                <option value="Full Day Off">Full Day Off / Holiday</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label-warm">Custom Note / Detail (Optional)</label>
+                            <input type="text" class="form-input-warm" id="blockSlotNote" placeholder="e.g. Back at 2:30 PM sharp">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnSubmitBlockSlot" class="btn btn-dark w-100 py-2.5 fw-semibold">
+                        <i class="bi bi-lock-fill me-1"></i> Apply Break / Shift Adjustment
+                    </button>
+                </form>
+
+                <!-- Currently Blocked Slots List -->
+                <div class="mt-4 pt-3 border-top">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold small text-muted text-uppercase mb-0">Active Breaks & Shift Adjustments</h6>
+                        <button type="button" class="btn btn-sm btn-link text-danger p-0 text-decoration-none small" onclick="window.fuzionApp.reopenAllBreaksForToday()">
+                            <i class="bi bi-arrow-counterclockwise"></i> Clear All Today's Breaks
+                        </button>
+                    </div>
+                    <div id="activeBlockedSlotsList" class="small">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile App Bottom Navigation Bar -->
+    <nav class="mobile-app-tabbar" id="mobileTabBar" aria-label="Customer Mobile Bottom Navigation">
+        <a href="#servicesSection" class="tabbar-item active" id="tabNavServices">
+            <i class="bi bi-scissors"></i>
+            <span>Services</span>
+        </a>
+        <a href="#bookingSection" class="tabbar-item" id="tabNavBook">
+            <i class="bi bi-calendar-check"></i>
+            <span>Book Slot</span>
+        </a>
+        <button type="button" class="tabbar-item" data-bs-toggle="modal" data-bs-target="#myBookingsModal" id="tabNavTickets">
+            <i class="bi bi-ticket-perforated"></i>
+            <span>My Ticket</span>
+        </button>
+        <button type="button" class="tabbar-item" onclick="window.fuzionAuth ? (window.fuzionAuth.getCurrentUser() ? window.fuzionAuth.openMyAppointments() : window.fuzionAuth.openAuthModal()) : null" id="tabNavProfile">
+            <i class="bi bi-person-circle"></i>
+            <span>Account</span>
+        </button>
+    </nav>
+
+    <!-- Owner Bottom Mobile App Bar (Only for Owner) -->
+    <nav class="mobile-app-tabbar d-none" id="ownerMobileTabBar" aria-label="Owner Mobile Bottom Navigation">
+        <a href="#ownerMainView" class="tabbar-item active">
+            <i class="bi bi-calendar2-check"></i>
+            <span>Bookings</span>
+        </a>
+        <a href="#adminFilterDate" class="tabbar-item">
+            <i class="bi bi-clock-history"></i>
+            <span>Slots</span>
+        </a>
+        <a href="#salonSettingsForm" class="tabbar-item">
+            <i class="bi bi-gear"></i>
+            <span>Settings</span>
+        </a>
+        <button type="button" class="tabbar-item text-danger" onclick="window.fuzionAuth ? window.fuzionAuth.signOut() : null">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Sign Out</span>
+        </button>
+    </nav>
+
+    <!-- Professional Tax Invoice Print Document (Only visible in Print) -->
+    <div id="professionalInvoicePrintArea" style="display: none;"></div>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/data.js?v=15.0"></script>
+    <script src="js/auth.js?v=15.0"></script>
+    <script src="js/app.js?v=15.0"></script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
