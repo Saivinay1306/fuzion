@@ -1342,7 +1342,7 @@
             if (ownerView) ownerView.style.display = 'block';
             if (banner) banner.classList.add('d-none');
 
-            customerLinks.forEach(el => el.classList.add('d-none'));
+            customerLinks.forEach(el => el.classList.add('owner-hidden'));
             if (ownerBadge) ownerBadge.classList.remove('d-none');
             if (customerTabBar) customerTabBar.classList.add('d-none');
             if (ownerTabBar) ownerTabBar.classList.remove('d-none');
@@ -1354,7 +1354,7 @@
             if (customerView) customerView.style.display = 'block';
             if (ownerView) ownerView.style.display = 'none';
 
-            customerLinks.forEach(el => el.classList.remove('d-none'));
+            customerLinks.forEach(el => el.classList.remove('owner-hidden'));
             if (ownerBadge) ownerBadge.classList.add('d-none');
             if (customerTabBar) customerTabBar.classList.remove('d-none');
             if (ownerTabBar) ownerTabBar.classList.add('d-none');

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fuzion Salon & Grooming | Book Your Chair Online</title>
     <meta name="description" content="Local friendly barbershop in our native bazaar. Book haircut, beard styling, head massage, and facial appointments online.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c05234'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='%23ffffff'%3E%E2%9C%82%3C/text%3E%3C/svg%3E">
     
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,11 +74,17 @@
         .slot-period-tabs {
             display: flex !important;
             flex-wrap: nowrap !important;
-            gap: 8px !important;
+            gap: 6px !important;
             overflow-x: auto !important;
             -webkit-overflow-scrolling: touch !important;
             padding: 4px 2px 10px 2px !important;
             scrollbar-width: none !important;
+        }
+        @media (min-width: 576px) {
+            .slot-period-tabs {
+                flex-wrap: wrap !important;
+                overflow-x: visible !important;
+            }
         }
         .slot-period-tabs::-webkit-scrollbar {
             display: none !important;
@@ -90,8 +97,8 @@
             background-color: #ffffff !important;
             border: 1.5px solid #e2ddd4 !important;
             border-radius: 999px !important;
-            padding: 8px 16px !important;
-            font-size: 0.82rem !important;
+            padding: 7px 13px !important;
+            font-size: 0.8rem !important;
             font-weight: 700 !important;
             color: #5e646e !important;
             cursor: pointer !important;
@@ -117,11 +124,12 @@
         /* Date Quick Strip Shortcuts */
         .date-quick-strip {
             display: flex !important;
+            flex-wrap: wrap !important;
             gap: 8px !important;
             margin-bottom: 0.5rem !important;
         }
         .btn-day-shortcut {
-            flex: 1 !important;
+            flex: 1 1 auto !important;
             -webkit-appearance: none !important;
             -moz-appearance: none !important;
             appearance: none !important;
@@ -129,14 +137,18 @@
             background-color: #ffffff !important;
             border: 1.5px solid #e2ddd4 !important;
             color: #5e646e !important;
-            font-size: 0.84rem !important;
+            font-size: 0.8rem !important;
             font-weight: 700 !important;
-            padding: 8px 12px !important;
+            padding: 8px 10px !important;
             min-height: 40px !important;
             border-radius: 999px !important;
             cursor: pointer !important;
             transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1) !important;
             text-align: center !important;
+            white-space: nowrap !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
             box-shadow: 0 1px 3px rgba(28, 30, 33, 0.03) !important;
         }
         .btn-day-shortcut:hover {
@@ -297,10 +309,10 @@
                 </div>
             </a>
 
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
                 <a href="#servicesSection" class="nav-link-item d-none d-md-inline-block customer-nav-link">Services & Rates</a>
                 <a href="#bookingSection" class="nav-link-item d-none d-md-inline-block customer-nav-link">Book Slot</a>
-                <button type="button" class="nav-link-item border-0 bg-transparent d-none d-sm-inline-block customer-nav-link" data-bs-toggle="modal" data-bs-target="#myBookingsModal">
+                <button type="button" class="nav-link-item border-0 bg-transparent d-none d-md-inline-block customer-nav-link" data-bs-toggle="modal" data-bs-target="#myBookingsModal">
                     <i class="bi bi-receipt me-1"></i> My Appointments
                 </button>
                 <div id="navbarAuthContainer" class="d-inline-flex align-items-center"></div>
@@ -452,7 +464,7 @@
 
                                     <div class="row g-3">
                                         <div class="col-md-6">
-                                            <label class="form-label-warm">
+                                            <label class="form-label-warm" for="bookingDatePicker">
                                                 <i class="bi bi-calendar3 me-1 text-danger"></i> Appointment Day
                                             </label>
                                             <div class="date-quick-strip" id="dateQuickStrip">
@@ -463,7 +475,7 @@
                                             <input type="date" id="bookingDatePicker" class="form-input-warm" required>
                                         </div>
                                         <div class="col-md-6">
-                                            <label class="form-label-warm">
+                                            <label class="form-label-warm" for="bookingStylistSelect">
                                                 <i class="bi bi-person-badge me-1 text-primary"></i> Barber / Chair
                                             </label>
                                             <div class="stylist-pills-wrap" id="stylistPillsContainer">
@@ -735,11 +747,13 @@
                     </div>
                     <div class="col-md-6">
                         <div class="d-flex gap-2 justify-content-md-end flex-wrap">
+                            <label class="visually-hidden" for="adminFilterDate">Filter appointments by date</label>
                             <select id="adminFilterDate" class="form-select form-select-sm form-select-warm w-auto">
                                 <option value="all">All Dates</option>
                                 <option value="today">Today Only</option>
                                 <option value="tomorrow">Tomorrow Only</option>
                             </select>
+                            <label class="visually-hidden" for="adminFilterStatus">Filter appointments by status</label>
                             <select id="adminFilterStatus" class="form-select form-select-sm form-select-warm w-auto">
                                 <option value="all">All Statuses</option>
                                 <option value="confirmed">Confirmed</option>
@@ -791,25 +805,25 @@
                         </h5>
                         <form id="salonSettingsForm">
                             <div class="mb-3">
-                                <label class="form-label-warm">Salon Name</label>
+                                <label class="form-label-warm" for="settingSalonName">Salon Name</label>
                                 <input type="text" class="form-input-warm" id="settingSalonName" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label-warm">Owner Name</label>
+                                <label class="form-label-warm" for="settingOwnerName">Owner Name</label>
                                 <input type="text" class="form-input-warm" id="settingOwnerName" placeholder="e.g. Sai Sandeep" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label-warm">Owner WhatsApp Number (Receives customer bookings)</label>
+                                <label class="form-label-warm" for="settingWhatsappPhone">Owner WhatsApp Number (Receives customer bookings)</label>
                                 <input type="tel" class="form-input-warm" id="settingWhatsappPhone" placeholder="e.g. 918074761277" required>
                                 <div class="text-muted small mt-1">International format without '+' (e.g., 918074761277 for India).</div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label-warm">Authorized Owner Google Accounts</label>
+                                <label class="form-label-warm" for="settingOwnerEmails">Authorized Owner Google Accounts</label>
                                 <input type="text" class="form-input-warm" id="settingOwnerEmails" placeholder="e.g. saivinay1306@gmail.com, fuzionsalon@gmail.com">
                                 <div class="text-muted small mt-1">Comma-separated Gmail addresses permitted to access the Owner Desk.</div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label-warm">Salon Address / Landmark</label>
+                                <label class="form-label-warm" for="settingAddress">Salon Address / Landmark</label>
                                 <textarea class="form-input-warm" id="settingAddress" rows="2" required></textarea>
                             </div>
                             <button type="submit" class="btn btn-terracotta btn-sm">
@@ -1073,6 +1087,7 @@
                 <div class="modal-body">
                     <p class="text-muted small">Enter your mobile number to view your booked appointments.</p>
                     <form onsubmit="window.fuzionApp.handleSearchMyBookings(event); return false;">
+                        <label class="visually-hidden" for="lookupPhoneInput">Registered mobile number</label>
                         <div class="input-group mb-3">
                             <input type="tel" id="lookupPhoneInput" class="form-control form-input-warm" placeholder="Enter registered mobile number" required>
                             <button class="btn btn-terracotta" type="submit">
@@ -1117,47 +1132,18 @@
                 </div>
 
                 <p class="text-muted small mb-3">
-                    Sign in with your Google or Gmail account to link appointments, view tickets, and get direct WhatsApp confirmation.
+                    Sign in with your Google account to link appointments, view tickets, and get direct WhatsApp confirmation.
                 </p>
 
                 <!-- Official Google Identity Services Button -->
-                <div class="d-flex justify-content-center my-2" id="googleSignInBtnDiv">
+                <div class="d-flex justify-content-center my-3" id="googleSignInBtnDiv">
                     <!-- Google Button Rendered by SDK -->
-                </div>
-
-                <div class="auth-divider">
-                    <span>or continue with your Gmail</span>
                 </div>
 
                 <div id="authErrorMessage" class="alert alert-danger py-2 small mb-3" style="display: none;"></div>
 
-                <form id="quickGmailLoginForm">
-                    <div class="mb-3">
-                        <label class="form-label-warm" for="authGmailNameInput">Your Name</label>
-                        <input type="text" class="form-input-warm" id="authGmailNameInput" placeholder="Enter your full name" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label-warm" for="authGmailEmailInput">Gmail Address</label>
-                        <div class="input-group">
-                            <span class="input-group-text bg-white border-end-0 text-danger"><i class="bi bi-envelope-at-fill"></i></span>
-                            <input type="email" class="form-input-warm border-start-0" id="authGmailEmailInput" placeholder="yourname@gmail.com" required>
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label-warm" for="authGmailPhoneInput">Mobile Number (Optional)</label>
-                        <input type="tel" class="form-input-warm" id="authGmailPhoneInput" placeholder="10-digit mobile number">
-                    </div>
-
-                    <button type="submit" class="btn-gmail-submit">
-                        <i class="bi bi-google"></i>
-                        <span>Continue with Gmail</span>
-                    </button>
-                </form>
-
                 <div class="text-center text-muted small mt-3" style="font-size: 0.75rem;">
-                    🔒 Safe & Private. We never spam your inbox.
+                    🔒 Safe & Private. Google Sign-In only — we never spam your inbox.
                 </div>
             </div>
         </div>
@@ -1181,18 +1167,18 @@
                 <form id="walkInBookingForm" onsubmit="window.fuzionApp.handleWalkInSubmit(event); return false;">
                     <div class="row g-2 mb-3">
                         <div class="col-7">
-                            <label class="form-label-warm">Customer Name</label>
+                            <label class="form-label-warm" for="walkInCustomerName">Customer Name</label>
                             <input type="text" class="form-input-warm" id="walkInCustomerName" placeholder="e.g. Walk-in Guest" required>
                         </div>
                         <div class="col-5">
-                            <label class="form-label-warm">Mobile (Optional)</label>
+                            <label class="form-label-warm" for="walkInCustomerPhone">Mobile (Optional)</label>
                             <input type="tel" class="form-input-warm" id="walkInCustomerPhone" placeholder="10 digits">
                         </div>
                     </div>
 
                     <div class="row g-2 mb-3">
                         <div class="col-6">
-                            <label class="form-label-warm">Barber / Chair</label>
+                            <label class="form-label-warm" for="walkInStylistSelect">Barber / Chair</label>
                             <select id="walkInStylistSelect" class="form-select form-select-warm" required>
                                 <option value="stylist-1">Sai Sandeep (Owner & Master Stylist)</option>
                                 <option value="stylist-2">Vamsi (Senior Stylist)</option>
@@ -1200,7 +1186,7 @@
                             </select>
                         </div>
                         <div class="col-6">
-                            <label class="form-label-warm">Time Slot</label>
+                            <label class="form-label-warm" for="walkInTimeSlot">Time Slot</label>
                             <select id="walkInTimeSlot" class="form-select form-select-warm" required>
                                 <option value="08:00 AM">08:00 AM</option>
                                 <option value="08:30 AM">08:30 AM</option>
@@ -1294,7 +1280,7 @@
                 <form id="blockSlotForm" onsubmit="window.fuzionApp.handleBlockSlotSubmit(event); return false;">
                     <div class="row g-2 mb-3">
                         <div class="col-md-6">
-                            <label class="form-label-warm">Barber / Chair</label>
+                            <label class="form-label-warm" for="blockSlotStylist">Barber / Chair</label>
                             <select id="blockSlotStylist" class="form-select form-select-warm" onchange="window.fuzionApp.updateBreakPreview()">
                                 <option value="stylist-1">Sai Sandeep (Owner & Master Stylist)</option>
                                 <option value="stylist-2">Vamsi (Senior Stylist)</option>
@@ -1303,7 +1289,7 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label-warm">Date</label>
+                            <label class="form-label-warm" for="blockSlotDate">Date</label>
                             <div class="input-group">
                                 <input type="date" class="form-input-warm form-control" id="blockSlotDate" required onchange="window.fuzionApp.updateBreakPreview()">
                                 <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.fuzionApp.setBreakModalDate('today')">Today</button>
@@ -1315,7 +1301,7 @@
                     <!-- Time Range Selection -->
                     <div class="row g-2 mb-3">
                         <div class="col-6">
-                            <label class="form-label-warm">Start Time (From)</label>
+                            <label class="form-label-warm" for="blockSlotStartTime">Start Time (From)</label>
                             <select id="blockSlotStartTime" class="form-select form-select-warm" required onchange="window.fuzionApp.updateBreakPreview()">
                                 <option value="08:00 AM">08:00 AM</option>
                                 <option value="08:30 AM">08:30 AM</option>
@@ -1346,7 +1332,7 @@
                             </select>
                         </div>
                         <div class="col-6">
-                            <label class="form-label-warm">End Time (Until)</label>
+                            <label class="form-label-warm" for="blockSlotEndTime">End Time (Until)</label>
                             <select id="blockSlotEndTime" class="form-select form-select-warm" required onchange="window.fuzionApp.updateBreakPreview()">
                                 <option value="08:30 AM">08:30 AM</option>
                                 <option value="09:00 AM">09:00 AM</option>
@@ -1389,7 +1375,7 @@
 
                     <div class="row g-2 mb-3">
                         <div class="col-md-6">
-                            <label class="form-label-warm">Reason / Category</label>
+                            <label class="form-label-warm" for="blockSlotReason">Reason / Category</label>
                             <select id="blockSlotReason" class="form-select form-select-warm" onchange="window.fuzionApp.updateBreakPreview()">
                                 <option value="Lunch Break">Lunch Break</option>
                                 <option value="Tea & Rest Break">Tea & Rest Break</option>
@@ -1400,7 +1386,7 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label-warm">Custom Note / Detail (Optional)</label>
+                            <label class="form-label-warm" for="blockSlotNote">Custom Note / Detail (Optional)</label>
                             <input type="text" class="form-input-warm" id="blockSlotNote" placeholder="e.g. Back at 2:30 PM sharp">
                         </div>
                     </div>

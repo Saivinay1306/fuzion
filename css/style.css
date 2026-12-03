@@ -154,6 +154,10 @@ a {
     background-color: var(--brand-terracotta-light);
 }
 
+.owner-hidden {
+    display: none !important;
+}
+
 .btn-owner-switch {
     background-color: var(--canvas-subtle);
     border: 1px solid var(--border-soft);
@@ -525,6 +529,19 @@ a {
     min-height: 44px;
     width: 100%;
     transition: var(--transition);
+}
+
+.input-group > .form-input-warm,
+.input-group > .form-select-warm {
+    flex: 1 1 auto;
+    width: 1%;
+    min-width: 0;
+}
+
+.input-group > .input-group-text {
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    min-height: 44px;
 }
 
 .form-input-warm:focus,
@@ -1033,6 +1050,26 @@ a {
 }
 
 @media (max-width: 480px) {
+    .fuzion-navbar .container {
+        gap: 8px;
+    }
+
+    .brand-badge-box {
+        width: 34px;
+        height: 34px;
+        font-size: 1.05rem;
+    }
+
+    .brand-sub {
+        font-size: 0.62rem;
+    }
+
+    .btn-signin-nav {
+        padding: 5px 10px;
+        font-size: 0.78rem;
+        white-space: nowrap;
+    }
+
     .slot-grid-layout {
         grid-template-columns: repeat(3, 1fr);
     }

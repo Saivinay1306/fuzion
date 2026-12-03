@@ -1,6 +1,6 @@
 /**
- * Fuzion Salon & Grooming - Authentication & Google/Gmail Sign-In System
- * Supports official Google Identity Services (GIS) & direct Gmail authentication
+ * Fuzion Salon & Grooming - Authentication & Google Sign-In System
+ * Uses official Google Identity Services (GIS) exclusively
  */
 
 (function () {
@@ -30,7 +30,13 @@
     function loadUserFromStorage() {
         try {
             const saved = localStorage.getItem(AUTH_STORAGE_KEYS.CURRENT_USER);
-            currentUser = saved ? JSON.parse(saved) : null;
+            const parsed = saved ? JSON.parse(saved) : null;
+            if (parsed && parsed.authProvider === 'google') {
+                currentUser = parsed;
+            } else {
+                currentUser = null;
+                if (saved) localStorage.removeItem(AUTH_STORAGE_KEYS.CURRENT_USER);
+            }
         } catch (e) {
             currentUser = null;
         }
@@ -171,37 +177,6 @@
             return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
         }).join(''));
         return JSON.parse(jsonPayload);
-    }
-
-    // =========================================================================
-    // Direct Gmail Sign-In / Account Creation
-    // =========================================================================
-    function signInWithGmail(name, email, phone) {
-        const cleanEmail = email.trim().toLowerCase();
-        const cleanName = name.trim();
-        const cleanPhone = (phone || '').trim();
-
-        if (!cleanEmail.endsWith('@gmail.com') && !cleanEmail.includes('@')) {
-            return { success: false, message: 'Please enter a valid Gmail address (e.g. yourname@gmail.com).' };
-        }
-
-        if (!cleanName) {
-            return { success: false, message: 'Please enter your full name.' };
-        }
-
-        const user = {
-            id: `gmail_${cleanEmail.replace(/[^a-zA-Z0-9]/g, '_')}`,
-            name: cleanName,
-            email: cleanEmail,
-            phone: cleanPhone,
-            avatar: generateFallbackAvatar(cleanName),
-            authProvider: 'gmail',
-            verified: true
-        };
-
-        saveUserToStorage(user);
-        closeAuthModal();
-        return { success: true, user: user };
     }
 
     function generateFallbackAvatar(name) {
@@ -543,28 +518,7 @@
     }
 
     function bindAuthEvents() {
-        const gmailForm = document.getElementById('quickGmailLoginForm');
-        if (gmailForm) {
-            gmailForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = document.getElementById('authGmailNameInput').value;
-                const email = document.getElementById('authGmailEmailInput').value;
-                const phone = document.getElementById('authGmailPhoneInput').value;
-
-                const result = signInWithGmail(name, email, phone);
-                if (!result.success) {
-                    const errorEl = document.getElementById('authErrorMessage');
-                    if (errorEl) {
-                        errorEl.textContent = result.message;
-                        errorEl.style.display = 'block';
-                    }
-                } else {
-                    if (window.fuzionApp && window.fuzionApp.showToast) {
-                        window.fuzionApp.showToast(`Welcome, ${result.user.name}! Account connected.`, 'success');
-                    }
-                }
-            });
-        }
+        // Google Identity Services handles sign-in via handleGoogleCredentialResponse
     }
 
     function escapeHtml(str) {
@@ -580,7 +534,6 @@
     // Expose to window
     window.fuzionAuth = {
         initAuth,
-        signInWithGmail,
         signOut,
         getCurrentUser: () => currentUser,
         isCurrentUserOwner,
